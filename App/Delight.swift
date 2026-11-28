@@ -40,14 +40,28 @@ struct BoskoMascot: View {
 
     /// Trupi: pikë uji me gradient, shkëlqim lart dhe buzë drite.
     private var body3D: some View {
-        Circle()
-            .fill(LinearGradient(colors: [Color.lagoon, .cyan.opacity(0.85), .pink.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
-            .overlay(
-                Ellipse().fill(LinearGradient(colors: [.white.opacity(0.75), .white.opacity(0)], startPoint: .top, endPoint: .bottom))
-                    .frame(width: size * 0.55, height: size * 0.28).offset(x: -size * 0.1, y: -size * 0.27)
-            )
-            .overlay(Circle().strokeBorder(LinearGradient(colors: [.white.opacity(0.9), .white.opacity(0.1)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: max(1, size * 0.03)))
-            .shadow(color: Color.lagoon.opacity(0.35), radius: size * 0.12, y: size * 0.06)
+        ZStack {
+            Circle().fill(bodyGradient)
+            shine
+            Circle().strokeBorder(rimGradient, lineWidth: max(1, size * 0.03))
+        }
+        .shadow(color: Color.lagoon.opacity(0.35), radius: size * 0.12, y: size * 0.06)
+    }
+    private var bodyGradient: LinearGradient {
+        let colors: [Color] = [Color.lagoon, Color.cyan.opacity(0.85), Color.pink.opacity(0.8)]
+        return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+    private var rimGradient: LinearGradient {
+        let colors: [Color] = [Color.white.opacity(0.9), Color.white.opacity(0.1)]
+        return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+    private var shine: some View {
+        let w: CGFloat = size * 0.55
+        let h: CGFloat = size * 0.28
+        let fade: [Color] = [Color.white.opacity(0.75), Color.white.opacity(0)]
+        return Ellipse().fill(LinearGradient(colors: fade, startPoint: .top, endPoint: .bottom))
+            .frame(width: w, height: h)
+            .offset(x: -size * 0.1, y: -size * 0.27)
     }
 
     private var face: some View {
