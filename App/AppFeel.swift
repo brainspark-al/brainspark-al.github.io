@@ -14,7 +14,7 @@ enum Haptics {
     private static var enabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
 
     /// Përgjigje e saktë.
-    static func success() { notify(success: true) }
+    static func success() { SoundFX.plink(); notify(success: true) }
     /// Përgjigje e gabuar.
     static func error() { notify(success: false) }
     /// Prekje e lehtë (zgjedhje, kalim faqeje).
@@ -35,6 +35,7 @@ enum Haptics {
     }
     /// Festim: test i mbaruar mirë.
     static func celebrate() {
+        SoundFX.splash()
         guard enabled else { return }
         #if os(iOS)
         let generator = UIImpactFeedbackGenerator(style: .medium)

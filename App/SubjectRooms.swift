@@ -126,7 +126,7 @@ struct Dashboard: View {
             case .settings: SettingsView(social: social)
             case .secretariat: SecretariatView()
             case .school3D: School3DView()
-            case .subject(let subject): SubjectRoom(subject: subject)
+            case .subject(let subject): SubjectRoom(subject: subject) { select(.subject($0)) }
             }
         }.environment(\.learnerLevel, role == .student ? SchoolLevel(rawValue: selectedLevel) : nil)
         // Brenda një lënde, gjithë faqet (edhe ato që hapen më thellë) marrin ngjyrat e saj.
@@ -320,10 +320,17 @@ private enum RoomTab: String, CaseIterable {
 }
 private struct SubjectRoom: View {
     let subject: Subject
+    var switchTo: (Subject) -> Void = { _ in }
     @Namespace private var zoom
+    @State private var drag: CGFloat = 0
+    private static let order: [Subject] = [.math, .physics, .chemistry, .biology]
+
     var body: some View {
         Page {
+            SubjectSwitcher(current: subject, order: Self.order, pick: switchTo)
             SubjectBanner(subject: subject)
+                .offset(x: drag * 0.35)
+                .rotation3DEffect(.degrees(Double(drag) * 0.03), axis: (x: 0, y: 1, z: 0))
             ForEach(Array(RoomTab.allCases.enumerated()), id: \.element) { index, tab in
                 NavigationLink {
                     Group {
@@ -346,6 +353,55 @@ private struct SubjectRoom: View {
                 .appearIn(index)
             }
         }.buttonStyle(.plain)
+        // Rrëshqit majtas/djathtas për lëndën tjetër; ngjyra dhe uji i sfondit ndërrohen butë.
+        // Vetëm lëvizje kryesisht horizontale, që të mos pengojë rrëshqitjen e faqes lart-poshtë dhe prekjet.
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 30)
+                .onChanged { value in
+                    guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
+                    drag = value.translation.width
+                }
+                .onEnded { value in
+                    let dx = value.translation.width
+                    let horizontal = abs(dx) > abs(value.translation.height) * 1.5
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { drag = 0 }
+                    guard horizontal, abs(dx) > 80, let index = Self.order.firstIndex(of: subject) else { return }
+                    let next = Self.order[(index + (dx < 0 ? 1 : Self.order.count - 1)) % Self.order.count]
+                    switchTo(next)
+                }
+        )
+    }
+}
+
+/// Pikat e lëndëve sipër: tregojnë ku je dhe të çojnë te lënda tjetër me një prekje.
+private struct SubjectSwitcher: View {
+    let current: Subject
+    let order: [Subject]
+    let pick: (Subject) -> Void
+    @Namespace private var dot
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(order) { subject in
+                Button { pick(subject) } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: subject.icon).font(.caption.bold())
+                        if subject == current { Text(subject.short).font(.caption.bold()).lineLimit(1) }
+                    }
+                    .foregroundStyle(subject == current ? Color.white : subject.color)
+                    .padding(.horizontal, subject == current ? 12 : 9).padding(.vertical, 7)
+                    .background {
+                        if subject == current {
+                            Capsule().fill(subject.gradient).matchedGeometryEffect(id: "dot", in: dot)
+                        }
+                    }
+                    .glassCapsule(tint: subject.color, strength: subject == current ? 0 : 0.08)
+                }
+                .buttonStyle(.springy)
+                .accessibilityLabel(subject.rawValue)
+            }
+            Spacer(minLength: 0)
+            Label("Rrëshqit", systemImage: "hand.draw").font(.caption2).foregroundStyle(.secondary).labelStyle(.titleAndIcon)
+        }
     }
 }
 

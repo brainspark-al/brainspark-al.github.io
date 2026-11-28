@@ -143,7 +143,7 @@ struct ProjectsScreen: View {
             Text("Projektet").font(.title.bold())
             Text(intro).font(.callout)
             if account.role == .teacher { creator }
-            if store.loaded && store.projects.isEmpty { Text(emptyText) }
+            if store.loaded && store.projects.isEmpty { EmptyStateView(symbol: "folder.badge.plus", title: "Ende pa projekte", detail: emptyText) }
             ForEach(store.projects) { project in
                 NavigationLink { ProjectDetail(projectID: project.id, store: store) } label: {
                     Tile(icon: project.isGroup ? "person.3" : "person", title: project.title, detail: summary(project))

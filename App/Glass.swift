@@ -204,6 +204,7 @@ struct PressRipple: View {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onChange(of: pressed) { now in
+            if now { SoundFX.drop() }
             guard now, !reduceMotion else { return }
             let id = UUID()
             waves.append(id)
