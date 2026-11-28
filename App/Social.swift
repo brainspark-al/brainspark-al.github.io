@@ -359,6 +359,7 @@ struct FriendsView: View {
                         }
                     }
                 }
+                if !social.friends.isEmpty { DuelEntryCard(social: social) }
                 sectionTitle("Shokët e mi", count: social.friends.count, icon: "person.2.fill")
                 if social.friends.isEmpty {
                     EmptyStateView(symbol: "person.2.wave.2.fill", title: "Ende pa shokë",
