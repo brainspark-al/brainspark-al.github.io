@@ -154,6 +154,7 @@ struct ProfileSetup: View {
     @ObservedObject var social: SocialModel
     @EnvironmentObject private var account: Account
     private var avatar = AvatarStore()
+    private var rewards = RewardStore()
     @State private var username = ""
     @State private var displayName = ""
     @State private var available: Bool?
@@ -248,11 +249,12 @@ struct UsernameField: View {
 /// Zgjedhja e avatarit (emoji + ngjyrë), e përdorur te krijimi i profilit dhe te Cilësimet.
 struct AvatarPicker: View {
     private var avatar = AvatarStore()
+    private var rewards = RewardStore()
     init() {}
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 50), spacing: 8)], spacing: 8) {
-                ForEach(AvatarStore.emojis, id: \.self) { emoji in
+                ForEach(AvatarStore.emojis + rewards.emojis, id: \.self) { emoji in
                     Button {
                         Haptics.tap()
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { avatar.emoji = emoji }
@@ -264,7 +266,7 @@ struct AvatarPicker: View {
                 }
             }
             HStack(spacing: 12) {
-                ForEach(AvatarStore.colors.indices, id: \.self) { index in
+                ForEach(rewards.pickerColors, id: \.self) { index in
                     Button {
                         Haptics.tap()
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { avatar.colorIndex = index }
@@ -446,6 +448,7 @@ struct SettingsView: View {
     @ObservedObject var social: SocialModel
     @EnvironmentObject private var account: Account
     private var avatar = AvatarStore()
+    private var rewards = RewardStore()
     @State private var username = ""
     @State private var displayName = ""
     @State private var available: Bool?

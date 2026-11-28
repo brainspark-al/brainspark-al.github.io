@@ -49,6 +49,7 @@ struct HomeHeader: View {
     @EnvironmentObject private var account: Account
     private var stats = PlayerStats()
     private var avatar = AvatarStore()
+    private var rewards = RewardStore()
     @State private var editing = false
     @State private var showBadges = false
     @State private var ring: Double = 0
@@ -275,6 +276,7 @@ extension PlayerLevel {
 
 struct AvatarEditor: View {
     private var avatar = AvatarStore()
+    private var rewards = RewardStore()
     @Environment(\.dismiss) private var dismiss
     init() {}
     var body: some View {
@@ -288,7 +290,7 @@ struct AvatarEditor: View {
                     .textFieldStyle(.plain).padding(14).glass(cornerRadius: 16)
                 Text("Personazhi").font(.headline)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 56), spacing: 10)], spacing: 10) {
-                    ForEach(AvatarStore.emojis, id: \.self) { emoji in
+                    ForEach(AvatarStore.emojis + rewards.emojis, id: \.self) { emoji in
                         Button {
                             Haptics.tap()
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { avatar.emoji = emoji }
@@ -301,7 +303,7 @@ struct AvatarEditor: View {
                 }
                 Text("Ngjyra").font(.headline)
                 HStack(spacing: 12) {
-                    ForEach(AvatarStore.colors.indices, id: \.self) { index in
+                    ForEach(rewards.pickerColors, id: \.self) { index in
                         Button {
                             Haptics.tap()
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { avatar.colorIndex = index }

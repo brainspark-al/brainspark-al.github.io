@@ -211,6 +211,7 @@ struct HomePage: View {
             TodaySection(role: role)
             if role == .student {
                 DailyChallengeCard().appearIn(1)
+                MotivationSection().appearIn(2)
                 LeaderboardCard().appearIn(2)
                 FocusTimerCard().appearIn(3)
             }

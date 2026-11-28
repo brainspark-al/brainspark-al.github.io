@@ -90,7 +90,11 @@ struct AvatarStore: DynamicProperty {
     @AppStorage("avatar.color.v1") var colorIndex = 0
     @AppStorage("avatar.name.v1") var nickname = ""
     static let emojis = ["🦊", "🐼", "🦉", "🐯", "🐸", "🐙", "🦄", "🐧", "🦁", "🐨", "🤖", "👩‍🔬", "👨‍🔬", "🧑‍🚀", "🧙", "⚡️", "🌟", "🔭", "🧬", "⚛️"]
-    static let colors: [Color] = [Color(red: 0.32, green: 0.22, blue: 0.74), .blue, .teal, .green, .orange, .pink, .red, .indigo]
+    /// 8 ngjyrat bazë + 4 ngjyra që fitohen te kutia e shpërblimit (Motivation.swift). Serveri lejon indekse 0–20.
+    static let colors: [Color] = [Color(red: 0.32, green: 0.22, blue: 0.74), .blue, .teal, .green, .orange, .pink, .red, .indigo,
+                                  Color(red: 0.95, green: 0.72, blue: 0.15), Color(red: 0.25, green: 0.85, blue: 0.75),
+                                  Color(red: 1.0, green: 0.45, blue: 0.40), Color(red: 0.20, green: 0.12, blue: 0.45)]
+    static let baseColorCount = 8
     var color: Color { Self.colors[min(max(colorIndex, 0), Self.colors.count - 1)] }
 }
 
