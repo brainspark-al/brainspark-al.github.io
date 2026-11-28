@@ -126,7 +126,7 @@ struct Dashboard: View {
             case .settings: SettingsView(social: social)
             case .secretariat: SecretariatView()
             case .school3D: School3DView()
-            case .subject(let subject): SubjectRoom(subject: subject) { select(.subject($0)) }
+            case .subject(let subject): SubjectRoom(subject: subject, order: visibleSubjects) { select(.subject($0)) }
             }
         }.environment(\.learnerLevel, role == .student ? SchoolLevel(rawValue: selectedLevel) : nil)
         // Brenda një lënde, gjithë faqet (edhe ato që hapen më thellë) marrin ngjyrat e saj.
@@ -320,14 +320,15 @@ private enum RoomTab: String, CaseIterable {
 }
 private struct SubjectRoom: View {
     let subject: Subject
+    /// Vetëm lëndët që sheh ky rol (mësuesi: vetëm ato që jep), jo gjithmonë të katërtat.
+    var order: [Subject] = [.math, .physics, .chemistry, .biology]
     var switchTo: (Subject) -> Void = { _ in }
     @Namespace private var zoom
     @State private var drag: CGFloat = 0
-    private static let order: [Subject] = [.math, .physics, .chemistry, .biology]
 
     var body: some View {
         Page {
-            SubjectSwitcher(current: subject, order: Self.order, pick: switchTo)
+            if order.count > 1 { SubjectSwitcher(current: subject, order: order, pick: switchTo) }
             SubjectBanner(subject: subject)
                 .offset(x: drag * 0.35)
                 .rotation3DEffect(.degrees(Double(drag) * 0.03), axis: (x: 0, y: 1, z: 0))
@@ -365,8 +366,8 @@ private struct SubjectRoom: View {
                     let dx = value.translation.width
                     let horizontal = abs(dx) > abs(value.translation.height) * 1.5
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { drag = 0 }
-                    guard horizontal, abs(dx) > 80, let index = Self.order.firstIndex(of: subject) else { return }
-                    let next = Self.order[(index + (dx < 0 ? 1 : Self.order.count - 1)) % Self.order.count]
+                    guard horizontal, abs(dx) > 80, order.count > 1, let index = order.firstIndex(of: subject) else { return }
+                    let next = order[(index + (dx < 0 ? 1 : order.count - 1)) % order.count]
                     switchTo(next)
                 }
         )
