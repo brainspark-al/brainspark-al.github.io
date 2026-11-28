@@ -97,6 +97,7 @@ struct AppearanceSettings: View {
     @AppStorage(AppAppearance.schemeKey, store: .standard) private var appearance = 0
     @AppStorage(AppAppearance.textSizeKey, store: .standard) private var textSize = 2
     @AppStorage(Haptics.enabledKey, store: .standard) private var haptics = true
+    @AppStorage(SoundFX.enabledKey, store: .standard) private var sounds = true
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Pamja").font(.headline)
@@ -112,6 +113,7 @@ struct AppearanceSettings: View {
                 Text("Madhësia e tekstit")
             } minimumValueLabel: { Text("A").font(.caption) } maximumValueLabel: { Text("A").font(.title2) }
             Toggle("Dridhje të lehta kur përgjigjesh", isOn: $haptics)
+            Toggle("Tinguj uji (pikë kur shtyp, spërkatje kur fiton)", isOn: $sounds)
             PersonalizeSettings().padding(.top, 6)
         }
     }
@@ -205,6 +207,7 @@ struct HomePage: View {
     @AppStorage("studyReadIDs.v1") private var readIDs = ""
     @AppStorage("studyLastID.v1") private var lastID = ""
     @Environment(\.learnerLevel) private var learnerLevel
+    @Namespace private var zoom
     var body: some View {
         Page {
             HomeHeader(role: role).appearIn(0)
@@ -235,13 +238,13 @@ struct HomePage: View {
                 Text("Mësime të lexuara · \(count)/\(readingPool.count)").font(.subheadline.bold())
             }
             Group {
-                NavigationLink { StudySubjects() } label: { Tile(icon: "books.vertical.fill", title: "Mësime sipas kapitujve", detail: "\(StudyLesson.all.count) mësime · Pesë nivele") }
-                NavigationLink { TutorChat(role: role) } label: { Tile(icon: "sparkles", title: "Bisedo me " + LessonTutor.name, detail: "Asistenti i mësimeve · edhe me foto, pa internet") }
-                NavigationLink { RoleDesk(role: role) } label: { Tile(icon: "person.fill", title: role.title, detail: "Detyrat dhe aktivitetet e profilit") }
-                NavigationLink { PracticeMenu() } label: { Tile(icon: "magnifyingglass", title: role == .student ? "Ushtrimet e mia" : "Gjej detyrën", detail: role == .student ? "Ushtrime dhe detyra për klasën time" : "Kërko ushtrimin me kodin e mësuesit") }
-                NavigationLink { Lab() } label: { Tile(icon: "slider.horizontal.3", title: "Eksperimento", detail: "43 simulime, përzierje të lira, lojëra dhe prova praktike") }
-                NavigationLink { Discover() } label: { Tile(icon: "sparkles", title: "Zbulo", detail: "Pse ndodh kjo?") }
-                NavigationLink { Arcade() } label: { Tile(icon: "gamecontroller.fill", title: "Luaj", detail: "Science Battle dhe Science Escape Room") }
+                NavigationLink { StudySubjects().zoomDestination("tile239", in: zoom) } label: { Tile(icon: "books.vertical.fill", title: "Mësime sipas kapitujve", detail: "\(StudyLesson.all.count) mësime · Pesë nivele").zoomSource("tile239", in: zoom) }
+                NavigationLink { TutorChat(role: role).zoomDestination("tile240", in: zoom) } label: { Tile(icon: "sparkles", title: "Bisedo me " + LessonTutor.name, detail: "Asistenti i mësimeve · edhe me foto, pa internet").zoomSource("tile240", in: zoom) }
+                NavigationLink { RoleDesk(role: role).zoomDestination("tile241", in: zoom) } label: { Tile(icon: "person.fill", title: role.title, detail: "Detyrat dhe aktivitetet e profilit").zoomSource("tile241", in: zoom) }
+                NavigationLink { PracticeMenu().zoomDestination("tile242", in: zoom) } label: { Tile(icon: "magnifyingglass", title: role == .student ? "Ushtrimet e mia" : "Gjej detyrën", detail: role == .student ? "Ushtrime dhe detyra për klasën time" : "Kërko ushtrimin me kodin e mësuesit").zoomSource("tile242", in: zoom) }
+                NavigationLink { Lab().zoomDestination("tile243", in: zoom) } label: { Tile(icon: "slider.horizontal.3", title: "Eksperimento", detail: "43 simulime, përzierje të lira, lojëra dhe prova praktike").zoomSource("tile243", in: zoom) }
+                NavigationLink { Discover().zoomDestination("tile244", in: zoom) } label: { Tile(icon: "sparkles", title: "Zbulo", detail: "Pse ndodh kjo?").zoomSource("tile244", in: zoom) }
+                NavigationLink { Arcade().zoomDestination("tile245", in: zoom) } label: { Tile(icon: "gamecontroller.fill", title: "Luaj", detail: "Science Battle dhe Science Escape Room").zoomSource("tile245", in: zoom) }
                 AccountControls()
             }
         }.buttonStyle(.plain)

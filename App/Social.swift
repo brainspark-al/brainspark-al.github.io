@@ -332,7 +332,7 @@ struct FriendsView: View {
                     Text(social.message).font(.callout.bold()).transition(.move(edge: .top).combined(with: .opacity))
                 }
                 if query.count >= 3 {
-                    if social.results.isEmpty { Text("Askush me këtë username.").foregroundStyle(.secondary) }
+                    if social.results.isEmpty { EmptyStateView(symbol: "magnifyingglass", title: "Askush me këtë username", detail: "Kontrollo shkronjat ose provo një tjetër.") }
                     ForEach(social.results) { user in
                         row(user) {
                             switch user.relation {
@@ -361,10 +361,8 @@ struct FriendsView: View {
                 }
                 sectionTitle("Shokët e mi", count: social.friends.count, icon: "person.2.fill")
                 if social.friends.isEmpty {
-                    VStack(spacing: 8) {
-                        Text("👋").font(.system(size: 48))
-                        Text("Ende pa shokë. Kërko username-in e një shoku sipër dhe dërgoji ftesë.").multilineTextAlignment(.center).foregroundStyle(.secondary)
-                    }.frame(maxWidth: .infinity).padding(20).glass(cornerRadius: 22)
+                    EmptyStateView(symbol: "person.2.wave.2.fill", title: "Ende pa shokë",
+                                   detail: "Kërko username-in e një shoku sipër dhe dërgoji ftesë.")
                 }
                 ForEach(Array(social.friends.enumerated()), id: \.element.id) { index, user in
                     row(user) { Image(systemName: "chevron.right").foregroundStyle(.tertiary) }

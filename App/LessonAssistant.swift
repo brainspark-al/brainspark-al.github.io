@@ -635,15 +635,16 @@ struct TutorChat: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 12) {
-                        ChatIntro()
+                        ChatIntro(mood: thinking ? .thinking : (typing ? .listening : .idle))
                         ForEach(lines) { line in
-                            ChatBubble(line: line, reported: reportedIDs.contains(line.id), report: line.online == true ? { reporting = line } : nil).id(line.id)
+                            ChatBubble(line: line, reported: reportedIDs.contains(line.id), report: line.online == true ? { reporting = line } : nil,
+                                       isLatest: line.id == lines.last?.id).id(line.id)
                                 .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity).combined(with: .scale(scale: 0.96, anchor: line.fromStudent ? .bottomTrailing : .bottomLeading)),
                                                         removal: .opacity))
                         }
                         if thinking {
                             HStack(spacing: 10) {
-                                Image(systemName: "sparkles").foregroundStyle(Color.lagoon)
+                                BoskoMascot(mood: .thinking, size: 30)
                                 TypingDots(color: .lagoon)
                                 Text("Bosko po mendon…").font(.callout).foregroundStyle(.secondary)
                             }
@@ -1027,9 +1028,13 @@ private struct CameraPicker: UIViewControllerRepresentable {
 #endif
 
 private struct ChatIntro: View {
+    var mood: BoskoMood = .idle
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label(LessonTutor.name + " · asistenti i mësimeve", systemImage: "sparkles").font(.title2.bold())
+            HStack(spacing: 12) {
+                BoskoMascot(mood: mood, size: 58)
+                Text(LessonTutor.name + " · asistenti i mësimeve").font(.title2.bold())
+            }
             Text("Pyet çfarë të duash për mësimet, ose dërgo foton e ushtrimit 📷 (me ose pa pyetje). Me internet përgjigjet Bosko AI online; pa internet të ndihmon nga mësimet e aplikacionit. Bisedat ruhen në këtë pajisje.")
                 .font(.footnote).foregroundStyle(.secondary)
             NavigationLink("Kërko temat si listë") { LessonAssistant() }.font(.footnote)
@@ -1051,7 +1056,11 @@ private struct ChatBubble: View {
     var report: (() -> Void)? = nil
     @EnvironmentObject private var reader: SpeechReader
     private var avatar = AvatarStore()
-    init(line: ChatLine, reported: Bool = false, report: (() -> Void)? = nil) { self.line = line; self.reported = reported; self.report = report }
+    var isLatest = false
+    @State private var cheer = false
+    init(line: ChatLine, reported: Bool = false, report: (() -> Void)? = nil, isLatest: Bool = false) {
+        self.line = line; self.reported = reported; self.report = report; self.isLatest = isLatest
+    }
     private var formatted: AttributedString {
         (try? AttributedString(markdown: line.reply.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
             ?? AttributedString(line.reply.text)
@@ -1060,10 +1069,13 @@ private struct ChatBubble: View {
         HStack(alignment: .bottom, spacing: 8) {
             if line.fromStudent { Spacer(minLength: 40) }
             else {
-                Image(systemName: "sparkles").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(LinearGradient(colors: [Color.lagoon, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)))
-                    .accessibilityHidden(true)
+                // Bosko gëzohet pak kur sapo ka dhënë përgjigjen e fundit.
+                BoskoMascot(mood: cheer ? .happy : .idle, size: 32, animated: isLatest)
+                    .onAppear {
+                        guard isLatest else { return }
+                        cheer = true
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { cheer = false }
+                    }
             }
             VStack(alignment: .leading, spacing: 8) {
                 if let name = line.imageName, let url = ChatHistory.imageURL(name), let data = try? Data(contentsOf: url),

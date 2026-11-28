@@ -104,7 +104,8 @@ struct StudyLibrary: View {
             if StudyLesson.all.isEmpty {
                 Text("Mësimet nuk u ngarkuan. Kontrollo që Lessons.json të jetë pjesë e projektit.")
             } else if visible.isEmpty {
-                Text("Nuk ka tema që përputhen me kërkimin dhe filtrin. Provo një fjalë tjetër ose zgjidh Të gjitha.")
+                EmptyStateView(symbol: "text.magnifyingglass", title: "Asnjë temë",
+                               detail: "Nuk ka tema që përputhen me kërkimin dhe filtrin. Provo një fjalë tjetër ose zgjidh Të gjitha.")
             }
             if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && filter == .all {
                 ForEach(chapters) { chapter in
