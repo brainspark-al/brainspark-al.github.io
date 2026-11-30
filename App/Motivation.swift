@@ -500,6 +500,8 @@ struct MotivationSection: View {
     var body: some View {
         VStack(spacing: 12) {
             StreakCard()
+            MissionsCard()
+            FlashcardsCard()
             RewardBoxCard()
             KnowledgeTreeCard()
         }
