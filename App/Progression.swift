@@ -14,6 +14,7 @@ struct PlayerStats: DynamicProperty {
     @AppStorage("labPredictions.v1") var predictions = 0
     @AppStorage("studyActivity.v1") var activity = ""
     @AppStorage("daily.v1") var daily = ""
+    @AppStorage("missions.bonusXP.v1") var missionXP = 0
 
     private func count(_ list: String) -> Int { Set(list.split(separator: "|").filter { !$0.isEmpty }).count }
     var lessonsRead: Int { count(readIDs) }
@@ -29,6 +30,7 @@ struct PlayerStats: DynamicProperty {
         lessonsRead * 20 + checksPassed * 15 + exercisesMastered * 10 + labsDone * 30 + labStarTotal * 10
             + predictions * 5 + activeDays * 25 + min(answers, 2000) * 2
             + DailyChallenge.correctCount(daily) * 40 + (DailyChallenge.answeredCount(daily) - DailyChallenge.correctCount(daily)) * 10
+            + missionXP
     }
     var level: PlayerLevel { PlayerLevel(xp: xp) }
 }
