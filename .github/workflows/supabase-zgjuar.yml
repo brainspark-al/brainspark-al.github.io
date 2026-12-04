@@ -1,0 +1,22 @@
+# Mban projektin Supabase (plani falas) aktiv: Supabase e pezullon pas 7 ditësh pa aktivitet.
+# Një herë në ditë thërret public.api_ping (nuk prek të dhëna) me çelësin PUBLIK sb_publishable_ (lejohet në repo).
+# Falas: GitHub Actions në repo publike. Mund të niset edhe me dorë te Actions → «Supabase zgjuar» → Run workflow.
+name: Supabase zgjuar
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Thirr api_ping
+        env:
+          URL: https://bdebgetyyvirxuaivyly.supabase.co
+          KEY: sb_publishable_Kbiv0ppf8i6RP8JfkbFi-g_okXTOXo4
+        run: |
+          curl -fsS -X POST "$URL/rest/v1/rpc/api_ping" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+          echo
+          curl -fsS "$URL/auth/v1/health" -H "apikey: $KEY" > /dev/null && echo "auth ok"
