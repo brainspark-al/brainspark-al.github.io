@@ -23,8 +23,8 @@ Statuset: ✅ gati · 🟡 pjesërisht · ❌ mungon · ➖ nuk vlen
 | Renditja javore me XP (emrat publikë të nxënësve) dhe Sfida e ditës | 1.2 / 5.1.1 | 🟡 | #84 (Juri) · shfaqen vetëm nxënës të pranuar në klasë (username, emër, avatar, XP); XP dhe përgjigjet ruhen në server (`app.player_xp`, `app.daily_answers`) → «Product Interaction» te etiketat dhe Data safety; renditja hyn te «Raporto/Blloko» e emrave publikë (#69) |
 | Dyluftim me shok (5 pyetje me kohë) | 1.2 / 5.1.1 | 🟡 | Juri · vetëm mes shokëve të pranuar, jo kur ka bllokim; ruhen në server (`app.duels`): pjesëmarrësit, ID-të e pyetjeve, pikët dhe koha → «Product Interaction» te etiketat dhe Data safety; fshihen bashkë me llogarinë (on delete cascade). Kutia e shpërblimit, seria dhe pema janë vetëm në pajisje, pa blerje |
 | Raportimi i përgjigjeve të papërshtatshme të AI | 1.2 / Play AI | ✅ | #70 · «Raporto përgjigjen» te flluska; raportet te `app.ai_reports` · buton te flluska e Bosko AI |
-| Vlerësimi i moshës (pyetësori i ri: AI chatbot, përmbajtje përdoruesish, biseda mes përdoruesve) | 2.3.6 | ❌ | Mos zgjidhni kategorinë «Kids»: ajo ndalon dërgimin e të dhënave te palë të treta |
-| Etiketat e privatësisë në App Store Connect | 5.1.1 | ❌ | Të përputhen me `PrivacyInfo.xcprivacy` dhe me AI-në |
+| Vlerësimi i moshës (pyetësori i ri: AI chatbot, përmbajtje përdoruesish, biseda mes përdoruesve) | 2.3.6 | 🟡 | **Përgjigjet gati** te `PUBLIKIMI-PRIVATESIA.md` §1 (pritet 13+). Mbetet: t'i fusësh në App Store Connect kur të ketë llogari. Mos zgjidhni kategorinë «Kids» |
+| Etiketat e privatësisë në App Store Connect | 5.1.1 | 🟡 | **Përgjigjet gati** te `PUBLIKIMI-PRIVATESIA.md` §2, të përputhura me `PrivacyInfo.xcprivacy`, AI-në, bisedat, dyluftimet dhe renditjen. Mbetet: t'i fusësh në App Store Connect |
 | Asnjë funksion demo/i pakonfiguruar i shfaqur si real | 2.1 / 2.3.1 | 🟡 | Kontrollo para dërgimit |
 | Llogaria Apple Developer | – | ❌ | 99 USD/vit; shkollat e akredituara mund të kërkojnë përjashtim nga tarifa (Apple fee waiver) |
 | Pamjet (screenshots), përshkrimi në shqip, fjalët kyçe | 2.3 | ❌ | |
@@ -35,7 +35,7 @@ Statuset: ✅ gati · 🟡 pjesërisht · ❌ mungon · ➖ nuk vlen
 | Kërkesa | Statusi | Ku / shënim |
 |---|---|---|
 | Versioni web i paketuar si TWA (Android) | ❌ | #4 |
-| Formulari «Data safety» | ❌ | Njëlloj si etiketat e Apple |
+| Formulari «Data safety» | 🟡 | **Përgjigjet gati** te `PUBLIKIMI-PRIVATESIA.md` §3 (përfshin IARC). Vendim i hapur: Gemini falas → Photos/Audio «Shared», ose vetëm Groq. Mbetet: t'i fusësh në Play Console |
 | Fshirja e llogarisë: në app **dhe** me një URL në web | 🟡 | Në app ✅; web: `docs/fshi-llogarine.html` (hyrje + konfirmim; mësuesi me kodin me email). Duhet ndezur GitHub Pages |
 | Politika e privatësisë (URL) | 🟡 | E njëjta si te Apple (#67) |
 | Bisedat: Data safety → «Messages» (në app), «User-generated content» me moderim | 🟡 | #80 · moderatori mungon |
