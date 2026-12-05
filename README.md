@@ -8,6 +8,6 @@ Aplikacion SwiftUI (iOS, iPadOS, macOS) + Supabase për shkollën Don Bosko. Sci
 - Detyrat: GitHub Issues (etiketat `matia`, `juri`, `në-punë`, `supabase`)
 
 ## Si ta hapësh në Xcode
-1. Xcode → **Clone Git Repository…** → `https://github.com/qirjazimatia-cmd/brainspark`
+1. Xcode → **Clone Git Repository…** → `https://github.com/brainspark-al/brainspark-al.github.io`
 2. Hap `ScienceQuest.xcodeproj` → ⌘B.
 3. Para çdo pune: **Source Control → Pull**.

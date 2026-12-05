@@ -6,11 +6,13 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 // CORS vetëm për faqen web të fshirjes së llogarisë (GitHub Pages, #67). App-i iOS/macOS nuk ka nevojë për CORS.
-const webOrigin = "https://qirjazimatia-cmd.github.io";
+// Faqet tona në web (fshirja e llogarisë). E vjetra mbetet derisa të mos përdoret më.
+const webOrigins = ["https://brainspark-al.github.io", "https://qirjazimatia-cmd.github.io"];
 function corsHeaders(req: Request): Record<string, string> {
   const base: Record<string, string> = { "Content-Type": "application/json" };
-  if (req.headers.get("Origin") !== webOrigin) return base;
-  return { ...base, "Access-Control-Allow-Origin": webOrigin, "Vary": "Origin",
+  const origin = req.headers.get("Origin") ?? "";
+  if (!webOrigins.includes(origin)) return base;
+  return { ...base, "Access-Control-Allow-Origin": origin, "Vary": "Origin",
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 }
 

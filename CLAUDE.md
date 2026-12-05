@@ -2,7 +2,7 @@
 
 Ky repo punohet nga **dy persona, secili në bisedën e vet me Claude**: **Matia** dhe **Juri**.
 Bisedat nuk e shohin njëra-tjetrën. E vetmja kujtesë e përbashkët është ky repo (kodi + GitHub Issues) dhe Supabase `projekt-fizik`.
-- Repo-ja u riemërtua më 2026-12-05 nga `projekt-fizik` në **`brainspark`** (faqja: https://qirjazimatia-cmd.github.io/brainspark/). Emri i vjetër ridrejtohet nga GitHub; projekti Supabase mbetet `projekt-fizik`.
+- Repo-ja më 2026-12-05 kaloi te organizata **`brainspark-al`** me emrin **`brainspark-al.github.io`** (më parë `qirjazimatia-cmd/projekt-fizik`). Faqja: **https://brainspark-al.github.io/**. Lidhjet e vjetra të kodit ridrejtohen nga GitHub; projekti Supabase mbetet `projekt-fizik`.
 Ndiq këto rregulla në çdo bisedë, pa përjashtim.
 
 ## 1. Kush po flet
@@ -11,12 +11,12 @@ Ndiq këto rregulla në çdo bisedë, pa përjashtim.
 
 ## 2. Para çdo pune: lexo detyrat
 Në bisedat e Claude, GraphQL i GitHub nuk lejohet (`gh issue list`, `gh pr list`, `gh label list` dështojnë). Përdor REST me `gh api`:
-- Detyrat e hapura: `gh api "repos/qirjazimatia-cmd/brainspark/issues?state=open&per_page=100" --jq '.[] | select(.pull_request|not) | "#\(.number) [\(.labels|map(.name)|join(","))] \(.title)"'`
-- Merr detyrën: `gh api -X POST repos/qirjazimatia-cmd/brainspark/issues/<nr>/labels -f "labels[]=<matia|juri>" -f "labels[]=në-punë"` dhe koment: `gh api -X POST repos/qirjazimatia-cmd/brainspark/issues/<nr>/comments -f body="Filloi: ..."`
-- PR-të e hapura dhe skedarët e tyre: `gh api "repos/qirjazimatia-cmd/brainspark/pulls?state=open" --jq '.[] | "#\(.number) \(.head.ref) \(.title)"'` dhe `gh api repos/qirjazimatia-cmd/brainspark/pulls/<nr>/files --jq '.[].filename'`
-- Krijo PR: `gh api -X POST repos/qirjazimatia-cmd/brainspark/pulls -f title=... -f head=<dega> -f base=main -f body=...`
-- Gjendja e CI: `gh api "repos/qirjazimatia-cmd/brainspark/actions/runs?branch=<dega>&per_page=3" --jq '.workflow_runs[] | "\(.status) \(.conclusion)"'`
-- Bashko PR (vetëm kur CI kalon): `gh api -X PUT repos/qirjazimatia-cmd/brainspark/pulls/<nr>/merge -f merge_method=squash`
+- Detyrat e hapura: `gh api "repos/brainspark-al/brainspark-al.github.io/issues?state=open&per_page=100" --jq '.[] | select(.pull_request|not) | "#\(.number) [\(.labels|map(.name)|join(","))] \(.title)"'`
+- Merr detyrën: `gh api -X POST repos/brainspark-al/brainspark-al.github.io/issues/<nr>/labels -f "labels[]=<matia|juri>" -f "labels[]=në-punë"` dhe koment: `gh api -X POST repos/brainspark-al/brainspark-al.github.io/issues/<nr>/comments -f body="Filloi: ..."`
+- PR-të e hapura dhe skedarët e tyre: `gh api "repos/brainspark-al/brainspark-al.github.io/pulls?state=open" --jq '.[] | "#\(.number) \(.head.ref) \(.title)"'` dhe `gh api repos/brainspark-al/brainspark-al.github.io/pulls/<nr>/files --jq '.[].filename'`
+- Krijo PR: `gh api -X POST repos/brainspark-al/brainspark-al.github.io/pulls -f title=... -f head=<dega> -f base=main -f body=...`
+- Gjendja e CI: `gh api "repos/brainspark-al/brainspark-al.github.io/actions/runs?branch=<dega>&per_page=3" --jq '.workflow_runs[] | "\(.status) \(.conclusion)"'`
+- Bashko PR (vetëm kur CI kalon): `gh api -X PUT repos/brainspark-al/brainspark-al.github.io/pulls/<nr>/merge -f merge_method=squash`
 - Etiketat: `matia`, `juri` (pronari), `në-punë` (po punohet tani), `supabase` (prek bazën e të dhënave), `zona-e-përbashkët`.
 - **Mos prek kurrë një detyrë me etiketën e personit tjetër**, edhe nëse ai është offline. Thuaj kush e ka dhe sugjero një detyrë të lirë (pa pronar) ose të personit që po flet.
 - Kur fillon një detyrë: vendos etiketën e personit + `në-punë` dhe shkruaj një koment "Filloi: <çfarë>".
