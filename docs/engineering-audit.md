@@ -69,7 +69,7 @@ Nuk u bë: prova në pajisje, prova HTTP nga jashtë (shell-i i Claude nuk ka rr
 ### 2.8 Faqet publike
 - ✅ Shqip kryesore, anglisht për rishikuesit, fshirja e llogarisë në web.
 - 🔴 Emaili i kontaktit mungon (#110).
-- 🟡 Adresa teknike `qirjazimatia-cmd.github.io/projekt-fizik` tregon emrin e përdoruesit GitHub, jo markën. Faqja kryesore është faqe mbështetjeje, jo prezantim i BrainSpark (shih §5).
+- ✅ (2026-12-05) Adresa tani është `brainspark-al.github.io` (organizata `brainspark-al`), pa emrin e përdoruesit. Më parë: `qirjazimatia-cmd.github.io/projekt-fizik`. Faqja kryesore është faqe mbështetjeje, jo prezantim i BrainSpark (shih §5).
 
 ### 2.9 Mësimet (vetëm auditim — asgjë nuk ndryshohet tani)
 - 700 mësime (4 lëndë × 175) në një skedar 2,1 MB brenda app-it. Çdo ndryshim teksti kërkon version të ri të app-it.
