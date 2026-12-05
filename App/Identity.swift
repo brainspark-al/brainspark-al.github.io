@@ -59,7 +59,7 @@ struct StudentActivationView: View {
 // MARK: - Lidhjet publike (#67): politika e privatësisë, mbështetja, fshirja nga web-i
 
 enum PublicPages {
-    static let base = "https://qirjazimatia-cmd.github.io/projekt-fizik/"
+    static let base = "https://qirjazimatia-cmd.github.io/brainspark/"
     static let privacy = URL(string: base + "privatesia.html")!
     static let support = URL(string: base)!
     static let deleteAccount = URL(string: base + "fshi-llogarine.html")!
