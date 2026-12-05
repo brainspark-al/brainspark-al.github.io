@@ -19,6 +19,7 @@ Nëse shtohet një e dhënë, leje ose shërbim i ri, përditëso këtë skedar 
 | Foto e ushtrimit dhe pyetja me zë për Bosko AI | Dërgohen te Groq / Gemini; nuk ruhen te ne (ruhen vetëm përgjigjet e raportuara, `app.ai_reports`) | Përgjigjja e AI-së, vetëm me lejen e dhënë te fleta e AI-së | Jo |
 | Progresi, XP, sfida e ditës, dyluftimet, rezultatet e testeve | `app.player_xp`, `app.daily_answers`, `app.duels`, `app.attempts` | Funksionaliteti i shkollës dhe lojërave | Po (gjatë përdorimit) |
 | Projektet dhe kontributet | `app.projects…` | Projektet | Jo |
+| Ditari i klasës: prezenca, vonesat, detyrat, pjesëmarrja, baldhëzat, arsyetimi i prindit | `app.diary_entries` | Komunikimi i përditshëm shkollë–familje (jo regjistër zyrtar) | Po (e shënon mësuesi) |
 
 **Nuk** ka: reklama, tracking, analitikë të palëve të treta, vendndodhje, kontakte, blerje, Face ID-ja mbetet në pajisje.
 Gjithçka fshihet me «Fshi llogarinë» (në app dhe në `docs/fshi-llogarine.html`).
@@ -66,7 +67,7 @@ Vlerësimi që pritet: **13+**, për shkak të bisedave dhe përmbajtjes së pë
 | User Content | **Other User Content** | Projekte, username, pyetje te AI, raportime |
 | Identifiers | **User ID** | UUID i llogarisë |
 | Usage Data | **Product Interaction** | XP, progresi, sfida e ditës, dyluftimet, renditja |
-| Other Data | **Other Data Types** | Viti i lindjes, klasa, nr. i Amzës (nga sekretaria) |
+| Other Data | **Other Data Types** | Viti i lindjes, klasa, nr. i Amzës (nga sekretaria); ditari i klasës (prezenca, detyrat, baldhëzat) |
 
 Këto përputhen me `App/PrivacyInfo.xcprivacy` (EmailAddress, UserID, Name, PhotosorVideos, AudioData, EmailsOrTextMessages, OtherUserContent, ProductInteraction, OtherDataTypes; të gjitha AppFunctionality, pa tracking).
 
@@ -83,7 +84,7 @@ Këto përputhen me `App/PrivacyInfo.xcprivacy` (EmailAddress, UserID, Name, Pho
 | Personal info | Name | Yes | Required | App functionality, Account management |
 | Personal info | Email address | Yes | Required | App functionality, Account management |
 | Personal info | User IDs | Yes | Required | App functionality, Account management |
-| Personal info | Other info (viti i lindjes, klasa) | Yes | Required (nga shkolla) | App functionality |
+| Personal info | Other info (viti i lindjes, klasa, ditari i klasës: prezenca, detyrat, baldhëzat) | Yes | Required (nga shkolla) | App functionality |
 | Messages | Other in-app messages | Yes | Optional | App functionality |
 | Photos and videos | Photos | Yes | Optional | App functionality |
 | Audio | Voice or sound recordings | Yes | Optional | App functionality |

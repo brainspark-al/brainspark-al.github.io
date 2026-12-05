@@ -96,9 +96,11 @@ struct ExercisePlayer: View {
             if let result {
                 AnswerBanner(correct: result, heading: result ? "Saktë!" : "Shiko zgjidhjen",
                              text: item.why + "\nPërgjigjja: " + item.answers.joined(separator: ", ") + " " + item.unit)
+                SolutionStepsView(item: item, color: accent)
                 if let advance { Button("Vazhdo") { advance(result) }.buttonStyle(.liquidProminent) }
                 else if !result { Button("Riprovo") { withAnimation { self.result = nil } }.buttonStyle(.liquid) }
             } else {
+                if item.kind == "number" { ExerciseHintButton(item: item) }
                 Button("Kontrollo përgjigjen") { check() }.buttonStyle(.liquidProminent)
             }
         }.navigationTitle(item.id).onAppear {

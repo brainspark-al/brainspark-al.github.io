@@ -94,6 +94,9 @@ struct TeacherHome: View {
                 Tile(icon: "doc.text.fill", title: "Testet, detyrat dhe materialet", detail: "Krijo teste, publiko rezultate, menaxho klasat")
             }
             NavigationLink { SharedSchoolCalendar() } label: { Tile(icon: "calendar", title: "Kalendari", detail: "Testet, detyrat dhe mbledhjet e klasave të mia") }
+            NavigationLink { DiaryTeacherView(classes: model.classes) } label: {
+                Tile(icon: "book.pages.fill", title: "Ditari i klasës", detail: "Prezenca, vonesat, detyrat dhe baldhëzat me një prekje (jo zyrtar: SMIP)")
+            }
             ForEach(account.teacherSciences) { subject in
                 Button { open(subject) } label: {
                     Tile(icon: subject.icon, title: "Biblioteka · " + subject.rawValue, detail: "Mësime, ushtrime dhe laboratorë për t'ua dërguar klasave")

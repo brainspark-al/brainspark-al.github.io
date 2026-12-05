@@ -87,6 +87,31 @@ struct TodaySection: View {
                 }
             }
             .task(id: account.token) { await model.load(token: account.token) }
+            todayExtras
+        }
+    }
+
+    /// Ndihma për ushtrimin e librit dhe Ditari i klasës (jo zyrtar; zyrtarja është SMIP).
+    @ViewBuilder private var todayExtras: some View {
+        switch role {
+        case .student:
+            VStack(spacing: 10) {
+                HomeworkHelpCard()
+                NavigationLink { DiaryStudentView() } label: {
+                    Tile(icon: "book.pages.fill", title: "Ditari im", detail: "Prezenca, detyrat dhe baldhëzat nga mësuesit")
+                }
+                .buttonStyle(.springy)
+            }
+        case .parent:
+            ForEach(model.snapshot?.children ?? []) { child in
+                NavigationLink { DiaryStudentView(child: child) } label: {
+                    Tile(icon: "book.pages.fill", title: "Ditari · " + (child.email.components(separatedBy: "@").first ?? ""),
+                         detail: "Mungesat, vonesat dhe detyrat · arsyeto një mungesë")
+                }
+                .buttonStyle(.springy)
+            }
+        case .teacher:
+            EmptyView()
         }
     }
 
