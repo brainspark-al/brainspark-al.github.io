@@ -508,7 +508,11 @@ struct TutorChat: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     #endif
 
-    init(startingLesson: StudyLesson? = nil, role: SchoolRole = .student) {
+    /// «Më ndihmo me një ushtrim»: bisedë e re, mënyra «vetëm sugjerime» dhe kamera/fotoja hapen menjëherë.
+    var homeworkHelp = false
+
+    init(startingLesson: StudyLesson? = nil, role: SchoolRole = .student, homeworkHelp: Bool = false) {
+        self.homeworkHelp = homeworkHelp
         self.startingLesson = startingLesson
         self.role = role.tutorRole
         _tutor = State(initialValue: Self.makeTutor(role.tutorRole))
@@ -739,7 +743,12 @@ struct TutorChat: View {
         guard !loaded else { return }
         loaded = true
         conversations = ChatHistory.load(role)
-        if let lesson = startingLesson, let first = tutor.start(with: lesson.id) {
+        if homeworkHelp {
+            newConversation()
+            hintMode = true
+            draft = "Më ndihmo me këtë ushtrim hap pas hapi, pa ma dhënë përgjigjen."
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { openPhotoSource() }
+        } else if let lesson = startingLesson, let first = tutor.start(with: lesson.id) {
             let conversation = ChatConversation(lines: [ChatLine(fromStudent: false, reply: first)])
             conversations.insert(conversation, at: 0)
             currentID = conversation.id
@@ -748,6 +757,14 @@ struct TutorChat: View {
         } else {
             newConversation()
         }
+    }
+
+    /// Kamera kur ka (iPhone/iPad), përndryshe zgjedhja e fotos.
+    private func openPhotoSource() {
+        #if os(iOS)
+        if UIImagePickerController.isSourceTypeAvailable(.camera) { showCamera = true; return }
+        #endif
+        showPhotoPicker = true
     }
 
     private func open(_ conversation: ChatConversation) {
