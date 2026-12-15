@@ -1,10 +1,11 @@
 # Mban projektin Supabase (plani falas) aktiv: Supabase e pezullon pas 7 ditësh pa aktivitet.
-# Një herë në ditë thërret public.api_ping (nuk prek të dhëna) me çelësin PUBLIK sb_publishable_ (lejohet në repo).
+# Katër herë në ditë thërret public.api_ping (shkruan një rresht «heartbeat», s'kthen të dhëna përdoruesish)
+# me çelësin PUBLIK sb_publishable_ (lejohet në repo). Supabase numëron vetëm pyetje/shkrime reale në bazë.
 # Falas: GitHub Actions në repo publike. Mund të niset edhe me dorë te Actions → «Supabase zgjuar» → Run workflow.
 name: Supabase zgjuar
 on:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 1,7,13,19 * * *'
   workflow_dispatch:
 permissions: {}
 jobs:
