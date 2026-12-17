@@ -13,7 +13,5 @@
 	<string></string>
 	<key>SupabaseKey</key>
 	<string></string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>BrainSpark lidhet me shërbimin e shkollës për llogaritë, testet dhe kalendarin.</string>
 </dict>
 </plist>
