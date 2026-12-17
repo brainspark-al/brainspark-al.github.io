@@ -282,7 +282,7 @@ struct DuelPlayView: View {
                 HStack {
                     Text(choice).multilineTextAlignment(.leading)
                     Spacer()
-                    if let picked, choice == item.answers.first { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                    if picked != nil, choice == item.answers.first { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
                     else if picked == choice { Image(systemName: "xmark.circle.fill").foregroundStyle(.red) }
                 }
                 .padding(14)

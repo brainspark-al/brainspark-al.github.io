@@ -47,3 +47,13 @@ Statuset: ✅ gati · 🟡 pjesërisht · ❌ mungon · ➖ nuk vlen
 
 ## Rregulli i punës
 Para çdo PR-je: a ndikon ky ndryshim te ndonjë pikë më sipër? Nëse po, përditëso statusin këtu. Kur shtohet një leje e re (kamera, vendndodhje, njoftime…), një shërbim i jashtëm, ose një e dhënë e re që mblidhet, përditëso edhe `PrivacyInfo.xcprivacy`, tekstet e lejeve dhe këtë skedar.
+
+## Kontrolli i 17 dhjetorit 2026 (Matia)
+- ✅ Ndërtohet me Xcode 26.6 (kërkesa e Apple nga 28 prill 2026: Xcode 26 + SDK 26) për iOS/iPadOS, macOS dhe watchOS; 16 testet kalojnë.
+- ✅ `ITSAppUsesNonExemptEncryption = NO` (vetëm HTTPS) · ✅ manifest privatësie edhe për app-in e Watch-it (UserDefaults, CA92.1).
+- ✅ Hequr `NSLocalNetworkUsageDescription`: versioni Release lidhet vetëm me HTTPS dhe s'prek rrjetin lokal.
+- ✅ Mikrofoni në Mac mbetet (pyetja me zë te Bosko punon edhe në Mac) · ✅ Sandbox-i i Mac-ut: rrjet dalës, mikrofon, skedarë të zgjedhur (vetëm lexim).
+- ✅ Politika e privatësisë 1.1 (shqip + anglisht): ditari i klasës, dyluftimet, çfarë ruhet vetëm në pajisje.
+- ✅ Siguria në server (`20261217_1900_matia_siguria`): funksionet e reja s'janë më të hapura për anon/PUBLIC si parazgjedhje; skema `app` pa asnjë leje klienti; api_ping me kufi.
+- ❌ Mbeten: email-i i kontaktit (#110), sekretari i parë (#109), llogaria demo (#68), provat në pajisje (#108), llogaritë Apple/Google si organizatë (D-U-N-S), fotot e ekranit, versioni web për Google Play (#4).
+
